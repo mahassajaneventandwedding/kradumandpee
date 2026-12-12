@@ -531,9 +531,8 @@ footer p{font-size:12.5px;opacity:.9;margin-top:16px;line-height:1.7}
     <div class="gift">
       <div class="eyebrow">A little note</div>
       <h3>Your presence is the greatest gift</h3>
-      <p class="en">Having you with us on this journey means the world. Should you wish to send a little extra love our way, it's tucked below — entirely at your leisure.</p>
-      <button class="gift-btn" id="gift-btn">Send your blessings ♡</button>
-      <div class="gift-box" id="gift-box">
+      <p class="en">Having you with us on this journey means the world. Should you wish to send a little extra love our way, you'll find it right below — entirely at your leisure.</p>
+      <div class="gift-box open" id="gift-box">
         <div class="gtabs" role="tablist">
           <button class="on" data-g="pp">PromptPay</button><button data-g="line">ส่งสลิป</button><button data-g="usdt">USDT</button>
         </div>
@@ -790,8 +789,7 @@ function setTab(name){document.querySelectorAll('.tabs button').forEach(b=>b.cla
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 </script>
 <script>
-(function(){const btn=document.getElementById('gift-btn'),box=document.getElementById('gift-box');
-  btn.onclick=()=>{box.classList.toggle('open');btn.textContent=box.classList.contains('open')?'Close ♡':'Send your blessings ♡';};
+(function(){
   document.querySelectorAll('.gtabs button').forEach(t=>t.onclick=()=>{document.querySelectorAll('.gtabs button').forEach(x=>x.classList.toggle('on',x===t));
     document.querySelectorAll('.gpane').forEach(p=>p.classList.toggle('on',p.id==='g-'+t.dataset.g));});
   const c=document.getElementById('copy-usdt');c.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('usdt-addr').textContent);c.textContent='Copied ✓';}catch(e){c.textContent='กดค้างที่ที่อยู่เพื่อคัดลอก';}setTimeout(()=>c.textContent='Copy address',2200);};
